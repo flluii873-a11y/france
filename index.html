@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Français - Изучение французского языка</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- Модальное окно входа/регистрации -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal">
+            <h2>Добро пожаловать в Français!</h2>
+            <div id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите ваш пароль">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn" onclick="login()">Войти</button>
+                    <button class="btn btn-secondary" onclick="showRegisterForm()">Регистрация</button>
+                </div>
+                <div class="guest-warning">
+                    <p>Вы можете войти как гость, но ваш прогресс не сохранится</p>
+                    <button class="btn btn-secondary" onclick="enterAsGuest()">Войти как гость</button>
+                </div>
+            </div>
+            <div id="register-form" class="hidden">
+                <div class="form-group">
+                    <label for="register-name">Имя</label>
+                    <input type="text" id="register-name" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль</label>
+                    <input type="password" id="register-password" placeholder="Придумайте пароль">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn" onclick="register()">Зарегистрироваться</button>
+                    <button class="btn btn-secondary" onclick="showLoginForm()">Назад к входу</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главная страница -->
+    <div id="home-page" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="logo">Français</div>
+                <nav>
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar">Г</div>
+                        <span id="user-name">Гость</span>
+                    </div>
+                    <a href="#" onclick="showPage('home-page')">Главная</a>
+                    <a href="#" onclick="showPage('courses-page')">Курсы</a>
+                    <a href="#" onclick="showPage('profile-page')">Профиль</a>
+                    <a href="#" onclick="logout()">Выйти</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="hero">
+                <h1>Добро пожаловать в Français!</h1>
+                <p>Освойте французский язык с помощью интерактивных курсов и персонализированного обучения.</p>
+                <a href="#" class="btn" onclick="showPage('courses-page')">Начать обучение</a>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completed-lessons-count">0</div>
+                    <div class="stat-label">Пройдено уроков</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-progress">0%</div>
+                    <div class="stat-label">Общий прогресс</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="current-level">A1</div>
+                    <div class="stat-label">Текущий уровень</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="study-streak">0</div>
+                    <div class="stat-label">Дней подряд</div>
+                </div>
+            </div>
+
+            <h2>Рекомендуемые курсы</h2>
+            <div class="courses home-courses">
+                <div class="course-card" onclick="selectCourse('beginner')">
+                    <span class="level-badge beginner">Начальный уровень A1-A2</span>
+                    <h3>Французский для начинающих</h3>
+                    <p>Основы грамматики, лексики и произношения для старта.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-beginner" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text-beginner">Прогресс: 0%</div>
+                </div>
+
+                <div class="course-card" onclick="selectCourse('intermediate')">
+                    <span class="level-badge intermediate">Средний уровень B1-B2</span>
+                    <h3>Разговорный французский</h3>
+                    <p>Улучшите навыки общения и понимания сложных текстов.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-intermediate" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text-intermediate">Прогресс: 0%</div>
+                </div>
+
+                <div class="course-card" onclick="selectCourse('advanced')">
+                    <span class="level-badge advanced">Продвинутый уровень C1-C2</span>
+                    <h3>Профессиональный французский</h3>
+                    <p>Свободное владение для работы и академических целей.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-advanced" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text-advanced">Прогресс: 0%</div>
+                </div>
+            </div>
+        </div>
+
+<!-- После блока с рекомендованными курсами и перед футером добавьте: -->
+
+<div class="features-section">
+    <h2>Почему стоит учить французский?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Международный язык</h3>
+            <p>Французский — официальный язык 29 стран и один из рабочих языков ООН, Евросоюза и ЮНЕСКО</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Карьерные возможности</h3>
+            <p>Знание французского открывает двери в международные компании и увеличивает зарплату на 15-20%</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Культурный доступ</h3>
+            <p>Читайте произведения в оригинале, смотрите французское кино и понимайте мировую моду</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Развитие мозга</h3>
+            <p>Изучение языков улучшает память, многозадачность и задерживает возрастные изменения мозга</p>
+        </div>
+    </div>
+</div>
+
+<div class="fun-facts-section">
+    <h2>Интересные факты о французском</h2>
+    <div class="facts-container">
+        <div class="fact-card">
+            <div class="fact-number">1</div>
+            <p>Во французском около 130 000 слов, но для повседневного общения достаточно знать всего 300-500</p>
+        </div>
+        <div class="fact-card">
+            <div class="fact-number">2</div>
+            <p>29% английских слов имеют французское происхождение — вы уже знаете больше, чем думаете!</p>
+        </div>
+        <div class="fact-card">
+            <div class="fact-number">3</div>
+            <p>Французский — второй по изучению иностранный язык в мире после английского</p>
+        </div>
+        <div class="fact-card">
+            <div class="fact-number">4</div>
+            <p>Самые длинные французские слова содержат до 25 букв, например "anticonstitutionnellement"</p>
+        </div>
+    </div>
+</div>
+
+<div class="motivation-section">
+    <div class="motivation-card">
+        <div class="quote-icon">❝</div>
+        <p class="quote-text">Изучение нового языка — это не только изучение новых слов, но и новый способ видеть мир</p>
+        <div class="quote-author">— Лао-цзы</div>
+    </div>
+</div>
+
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>Email: yuliaar2008@gmail.com</li>
+                        <li>Телефон: +7 (900) 123-45-67</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Страница курсов -->
+    <div id="courses-page" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="logo">Français</div>
+                <nav>
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar-courses">Г</div>
+                        <span id="user-name-courses">Гость</span>
+                    </div>
+                    <a href="#" onclick="showPage('home-page')">Главная</a>
+                    <a href="#" onclick="showPage('courses-page')">Курсы</a>
+                    <a href="#" onclick="showPage('profile-page')">Профиль</a>
+                    <a href="#" onclick="logout()">Выйти</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="course-header">
+                <h1 id="course-title">Выберите курс</h1>
+                <p id="course-description">Продолжайте обучение с подходящего для вас уровня</p>
+            </div>
+
+            <div class="courses">
+                <div class="course-card">
+                    <span class="level-badge beginner">Начальный уровень A1-A2</span>
+                    <h3>Французский для начинающих</h3>
+                    <p>Основы грамматики, лексики и произношения для старта.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-beginner-courses" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text-beginner-courses">Прогресс: 0%</div>
+                    <a href="#" class="btn" onclick="selectCourse('beginner')">Продолжить курс</a>
+                </div>
+
+                <div class="course-card">
+                    <span class="level-badge intermediate">Средний уровень B1-B2</span>
+                    <h3>Разговорный французский</h3>
+                    <p>Улучшите навыки общения и понимания сложных текстов.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-intermediate-courses" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text-intermediate-courses">Прогресс: 0%</div>
+                    <a href="#" class="btn" onclick="selectCourse('intermediate')">Продолжить курс</a>
+                </div>
+
+                <div class="course-card">
+                    <span class="level-badge advanced">Продвинутый уровень C1-C2</span>
+                    <h3>Профессиональный французский</h3>
+                    <p>Свободное владение для работы и академических целей.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-advanced-courses" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text" id="progress-text-advanced-courses">Прогресс: 0%</div>
+                    <a href="#" class="btn" onclick="selectCourse('advanced')">Продолжить курс</a>
+                </div>
+            </div>
+
+            <div id="lessons-container" class="hidden">
+                <div class="lessons" id="lessons-list">
+                    <!-- Список уроков будет сгенерирован динамически -->
+                </div>
+            </div>
+
+            <div class="navigation-buttons" style="margin-top: 2rem; text-align: center;">
+                <a href="#" class="btn" onclick="showPage('home-page')">На главную</a>
+                <a href="#" class="btn" id="back-to-courses-btn" onclick="backToCourses()" style="display: none; margin-left: 10px;">Вернуться к курсам</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница урока -->
+    <div id="lesson-page" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="logo">Français </div>
+                <nav>
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar-lesson">Г</div>
+                        <span id="user-name-lesson">Гость</span>
+                    </div>
+                    <a href="#" onclick="showPage('home-page')">Главная</a>
+                    <a href="#" onclick="showPage('courses-page')">Курсы</a>
+                    <a href="#" onclick="showPage('profile-page')">Профиль</a>
+                    <a href="#" onclick="logout()">Выйти</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="lesson-page">
+                <h1 id="lesson-title">Урок</h1>
+                <div id="lesson-content">
+                    <!-- Контент урока будет сгенерирован динамически -->
+                </div>
+
+                <div id="error-message" class="error-message hidden">
+                    <!-- Сообщение об ошибке -->
+                </div>
+
+                <div class="navigation-buttons">
+                    <a href="#" class="btn btn-secondary" onclick="backToLessons()">Назад к урокам</a>
+                    <a href="#" class="btn" id="next-lesson-btn" onclick="completeLesson()">Завершить урок</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница теста -->
+    <div id="test-page" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="logo">Français</div>
+                <nav>
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar-test">Г</div>
+                        <span id="user-name-test">Гость</span>
+                    </div>
+                    <a href="#" onclick="showPage('home-page')">Главная</a>
+                    <a href="#" onclick="showPage('courses-page')">Курсы</a>
+                    <a href="#" onclick="showPage('profile-page')">Профиль</a>
+                    <a href="#" onclick="logout()">Выйти</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="lesson-page">
+                <h1>Итоговый тест курса</h1>
+                <div id="test-content">
+                    <!-- Контент теста будет сгенерирован динамически -->
+                </div>
+
+                <div class="navigation-buttons">
+                    <a href="#" class="btn btn-secondary" onclick="backToLessons()">Назад к урокам</a>
+                    <a href="#" class="btn" id="submit-test-btn" onclick="submitTest()">Завершить тест</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница профиля -->
+    <div id="profile-page" class="hidden">
+        <header>
+            <div class="header-content">
+                <div class="logo">Français</div>
+                <nav>
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar-profile">Г</div>
+                        <span id="user-name-profile">Гость</span>
+                    </div>
+                    <a href="#" onclick="showPage('home-page')">Главная</a>
+                    <a href="#" onclick="showPage('courses-page')">Курсы</a>
+                    <a href="#" onclick="showPage('profile-page')">Профиль</a>
+                    <a href="#" onclick="logout()">Выйти</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="profile-section">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="profile-completed-lessons">0</div>
+                        <div class="stat-label">Пройдено уроков</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="profile-total-progress">0%</div>
+                        <div class="stat-label">Общий прогресс</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="profile-current-level">A1</div>
+                        <div class="stat-label">Текущий уровень</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="profile-study-streak">0</div>
+                        <div class="stat-label">Дней подряд</div>
+                    </div>
+                </div>
+
+                <div class="course-progress">
+                    <h3>Прогресс по курсам</h3>
+                    <div class="progress-item">
+                        <h4>Французский для начинающих (A1-A2)</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="profile-progress-beginner" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text" id="profile-progress-text-beginner">Прогресс: 0%</div>
+                    </div>
+                    <div class="progress-item">
+                        <h4>Разговорный французский (B1-B2)</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="profile-progress-intermediate" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text" id="profile-progress-text-intermediate">Прогресс: 0%</div>
+                    </div>
+                    <div class="progress-item">
+                        <h4>Профессиональный французский (C1-C2)</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="profile-progress-advanced" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text" id="profile-progress-text-advanced">Прогресс: 0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем JavaScript файлы -->
+    <script src="scripts/courses.js"></script>
+    <script src="courses/beginner.js"></script>
+    <script src="courses/intermediate.js"></script>
+    <script src="courses/advanced.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/main.js"></script>
+    
+    <script>
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Проверяем, есть ли сохраненный пользователь
+            const savedUser = localStorage.getItem('francaisProCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isGuest = currentUser.isGuest || false;
+                
+                // Скрываем модальное окно
+                const authModal = document.getElementById('auth-modal');
+                if (authModal) {
+                    authModal.style.display = 'none';
+                }
+                
+                showPage('home-page');
+                updateUserInterface();
+                updateProgressDisplay();
+            } else {
+                // Показываем модальное окно
+                const authModal = document.getElementById('auth-modal');
+                if (authModal) {
+                    authModal.style.display = 'flex';
+                }
+                showLoginForm();
+            }
+        });
+    </script>
+</body>
+</html>
